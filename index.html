@@ -149,7 +149,7 @@ if(!destField.trim())return alert(ship=='超商取貨'?'請填取貨門市名稱
 let dest=ship=='超商取貨'?document.getElementById('brand').value+' '+destField.trim():destField.trim();
 let lines=Object.entries(cart).map(([i,q])=>`${P[i][0]} ${P[i][1]} × ${q} = NT$${P[i][2]*q}`).join('\n');
 let txt=`【宅五金 訂單摘要】\n${lines}\n商品小計（未稅）：NT$${s.sub}\n運費（${ship}）：NT$${s.fee}\n`+
-(s.tax?`營業稅：NT$${s.tax}\n`:'')+`總金額：NT$${s.total}\n配送：${ship}／${dest}\n付款：${sel('pay').dataset.pay}\n發票：${sel('inv').dataset.inv}\n姓名：${name}\n手機：${phone}`+
+(s.tax?`營業稅：NT$${s.tax}\n`:'')+`總金額：NT$${s.total}\n配送：${ship}／${dest}\n付款：${sel('pay').dataset.pay}\n發票：${sel('inv').dataset.inv}`+(document.getElementById('company').value?`\n公司抬頭：${document.getElementById('company').value}`:'')+(document.getElementById('taxid').value?`\n統一編號：${document.getElementById('taxid').value}`:'')+`\n姓名：${name}\n手機：${phone}`+
 (document.getElementById('note').value?`\n備註：${document.getElementById('note').value}`:'');
 let d=document.getElementById('done');d.style.display='block';
 d.textContent='✓ 訂單已送出，我們會盡快與您確認。\n\n'+txt+'\n\n如需修改或詢問，請加官方 LINE：@022ztyxm';
