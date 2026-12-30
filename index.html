@@ -64,7 +64,7 @@ footer{text-align:center;color:#5b737a;font-size:13px;padding:22px;line-height:1
 <div class="opt on" data-inv="不需要發票（未稅價）" data-tax="0" onclick="pick(this,'inv')">不需要（未稅價）</div>
 <div class="opt" data-inv="二聯式個人發票" data-tax="1" onclick="pick(this,'inv')">二聯式個人發票（稅金外加 5%）</div>
 <div class="opt" data-inv="三聯式公司發票" data-tax="1" onclick="pick(this,'inv')">三聯式公司發票（稅金外加 5%）</div>
-<div id="invbox" style="display:none"><label>發票寄送 Email*</label><input type="email" id="invemail">
+<div id="invbox" style="display:none">
 <div id="companybox" style="display:none"><label>公司抬頭*</label><input type="text" id="company"><label>統一編號*</label><input type="text" id="taxid"></div></div>
 </section>
 
@@ -141,7 +141,7 @@ if(!Object.keys(cart).length)return alert('購物車是空的');
 let name=document.getElementById('cname').value.trim(),phone=document.getElementById('cphone').value.trim();
 if(!name||!phone)return alert('請填姓名和手機號碼');
 let invSel=sel('inv');
-if(invSel.dataset.tax=='1'&&!document.getElementById('invemail').value.trim())return alert('請填發票寄送 Email');
+
 if(invSel.dataset.inv.includes('三聯')&&(!document.getElementById('company').value.trim()||!document.getElementById('taxid').value.trim()))return alert('請填公司抬頭和統一編號');
 let ship=sel('ship').dataset.ship;
 let destField=ship=='超商取貨'?document.getElementById('store').value:document.getElementById('addr').value;
