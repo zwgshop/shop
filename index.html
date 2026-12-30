@@ -39,7 +39,7 @@ footer{text-align:center;color:#5b737a;font-size:13px;padding:22px;line-height:1
 <button class="cartbtn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">購物車 <span id="badge">0</span></button></header>
 <div class="wrap">
 <div class="banner">🚚 <b>週一至週五 14:00 前下單，當天出貨</b>（新北市中和區出貨）<br>
-🏪 超商取貨付款 運費 NT$60（滿 NT$1,000 超商店到店免運）｜🚚 宅配 運費 NT$150（滿 NT$2,000 宅配免運）<br>💬 官方 LINE：<a href="https://line.me/R/ti/p/@022ztyxm" target="_blank">@022ztyxm</a>，規格詢問歡迎加 LINE<br>
+🏪 超商取貨付款 運費 NT$60（滿 NT$1,000 超商店到店免運）｜🚚 宅配 運費 NT$150（滿 NT$2,000 宅配免運）<br><svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-5px"><rect width="24" height="24" rx="6" fill="#06C755"/><path d="M12 5c-4 0-7.2 2.5-7.2 5.6 0 2.8 2.5 5.1 5.8 5.5.2 0 .5.2.6.4l.2 1.2c0 .2.2.3.4.2l2.4-1.5c2.9-.6 5-2.8 5-5.8C19.2 7.5 16 5 12 5z" fill="#fff"/><text x="12" y="13.2" font-size="4.6" font-weight="bold" fill="#06C755" text-anchor="middle" font-family="Arial">LINE</text></svg> 官方 LINE：<a href="https://line.me/R/ti/p/@022ztyxm" target="_blank">@022ztyxm</a>，規格詢問歡迎加 LINE<br>
 💰 價格為未稅價，需要發票稅金外加</div>
 
 <div class="cats" id="cats"></div>
@@ -156,4 +156,4 @@ d.textContent='✓ 訂單已送出，我們會盡快與您確認。\n\n'+txt+'\n
 if(window.ORDER_ENDPOINT){fetch(window.ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({order:txt,name:name,phone:phone,total:s.total})}).catch(()=>{})}
 d.scrollIntoView({behavior:'smooth'})}
 render();update();
-</script></body></html>
+</script><a href="https://line.me/R/ti/p/@022ztyxm" target="_blank" aria-label="官方 LINE" style="position:fixed;right:16px;bottom:86px;z-index:99;width:54px;height:54px;border-radius:50%;background:#06C755;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 4C7.6 4 4 7 4 10.7c0 3.3 2.9 6 6.8 6.5.3 0 .6.2.7.5l.3 1.6c0 .3.3.4.5.2l3-1.9c3.5-.7 6-3.4 6-6.9C21.3 7 17.7 4 12 4z" fill="#fff" transform="translate(-1.5,0)"/><text x="11" y="13.4" font-size="4.8" font-weight="bold" fill="#06C755" text-anchor="middle" font-family="Arial">LINE</text></svg></a></body></html>
