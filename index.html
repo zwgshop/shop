@@ -57,7 +57,7 @@ footer{text-align:center;color:#5b737a;font-size:13px;padding:22px;line-height:1
 
 <section><h2>訂購人資料</h2>
 <label>姓名*</label><input type="text" id="cname">
-<label>手機號碼*</label><input type="tel" id="cphone" placeholder="09XX-XXX-XXX">
+<label>手機號碼*</label><input type="tel" id="cphone" placeholder="09XX-XXX-XXX"><label>Email（選填，出貨通知寄到這裡）</label><input type="email" id="cemail">
 <label>備註（選填）</label><textarea id="note" rows="2"></textarea></section>
 
 <section><h2>發票</h2>
@@ -77,6 +77,11 @@ footer{text-align:center;color:#5b737a;font-size:13px;padding:22px;line-height:1
 <section><h2>訂單總計</h2><div class="total" id="summary"></div>
 <button class="submit" onclick="submitOrder()">確認送出訂單</button></section>
 <div id="done"></div>
+<section><h2>訂單查詢</h2>
+<div style="line-height:1.9;font-size:15px">輸入下單時的手機號碼，查詢出貨狀態與物流單號。</div>
+<label>手機號碼</label><input type="tel" id="qphone" placeholder="09XX-XXX-XXX">
+<button class="submit" style="margin-top:10px" onclick="queryOrder()">查詢訂單</button>
+<div id="qresult" style="white-space:pre-line;line-height:1.9;margin-top:10px"></div></section>
 <section><h2>退換貨說明</h2><div style="line-height:1.9;font-size:15px">
 到貨 7 天內、未使用未壓接的商品可申請退換；寄錯或瑕疵由我們負擔運費，個人因素退換由買家負擔來回運費。已壓接或訂製品不接受退換。申請請加官方 LINE <a href="https://line.me/R/ti/p/@022ztyxm" target="_blank">@022ztyxm</a>，提供訂單資料辦理。</div></section>
 <footer>宅五金-水電材料｜304不鏽鋼雙壓接另件・球閥・過橋彎・進水軟管<br>
@@ -149,11 +154,28 @@ if(!destField.trim())return alert(ship=='超商取貨'?'請填取貨門市名稱
 let dest=ship=='超商取貨'?document.getElementById('brand').value+' '+destField.trim():destField.trim();
 let lines=Object.entries(cart).map(([i,q])=>`${P[i][0]} ${P[i][1]} × ${q} = NT$${P[i][2]*q}`).join('\n');
 let txt=`【宅五金 訂單摘要】\n${lines}\n商品小計（未稅）：NT$${s.sub}\n運費（${ship}）：NT$${s.fee}\n`+
-(s.tax?`營業稅：NT$${s.tax}\n`:'')+`總金額：NT$${s.total}\n配送：${ship}／${dest}\n付款：${sel('pay').dataset.pay}\n發票：${sel('inv').dataset.inv}`+(document.getElementById('company').value?`\n公司抬頭：${document.getElementById('company').value}`:'')+(document.getElementById('taxid').value?`\n統一編號：${document.getElementById('taxid').value}`:'')+`\n姓名：${name}\n手機：${phone}`+
+(s.tax?`營業稅：NT$${s.tax}\n`:'')+`總金額：NT$${s.total}\n配送：${ship}／${dest}\n付款：${sel('pay').dataset.pay}\n發票：${sel('inv').dataset.inv}`+(document.getElementById('company').value?`\n公司抬頭：${document.getElementById('company').value}`:'')+(document.getElementById('taxid').value?`\n統一編號：${document.getElementById('taxid').value}`:'')+`\n姓名：${name}\n手機：${phone}`+(document.getElementById('cemail').value?`\nEmail：${document.getElementById('cemail').value}`:'')+
 (document.getElementById('note').value?`\n備註：${document.getElementById('note').value}`:'');
 let d=document.getElementById('done');d.style.display='block';
 d.textContent='✓ 訂單已送出，我們會盡快與您確認。\n\n'+txt+'\n\n如需修改或詢問，請加官方 LINE：@022ztyxm';
-if(window.ORDER_ENDPOINT){fetch(window.ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({order:txt,name:name,phone:phone,total:s.total})}).catch(()=>{})}
+if(window.ORDER_ENDPOINT){fetch(window.ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({order:txt,name:name,phone:phone,total:s.total,email:document.getElementById('cemail').value})}).catch(()=>{})}
 d.scrollIntoView({behavior:'smooth'})}
 render();update();
+
+function queryOrder(){
+  var phone=document.getElementById('qphone').value.replace(/[^0-9]/g,'');
+  var box=document.getElementById('qresult');
+  if(phone.length<9){box.textContent='請輸入正確的手機號碼';return}
+  box.textContent='查詢中…';
+  var cb='cb'+Date.now();
+  window[cb]=function(r){
+    delete window[cb];
+    if(!r||!r.found){box.textContent='查不到這支手機的訂單，請確認號碼，或加官方 LINE @022ztyxm 詢問。';return}
+    box.textContent='訂單時間：'+r.time+'\n總金額：NT$'+r.total+'\n狀態：'+r.status+(r.tracking?'\n物流單號：'+r.tracking:'');
+  };
+  var sc=document.createElement('script');
+  sc.src=window.ORDER_ENDPOINT+'?phone='+phone+'&callback='+cb;
+  sc.onerror=function(){box.textContent='查詢失敗，請稍後再試，或加官方 LINE @022ztyxm 詢問。'};
+  document.body.appendChild(sc);
+}
 </script><a href="https://line.me/R/ti/p/@022ztyxm" target="_blank" aria-label="官方 LINE" style="position:fixed;right:16px;bottom:86px;z-index:99;width:54px;height:54px;border-radius:50%;background:#06C755;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 4C7.6 4 4 7 4 10.7c0 3.3 2.9 6 6.8 6.5.3 0 .6.2.7.5l.3 1.6c0 .3.3.4.5.2l3-1.9c3.5-.7 6-3.4 6-6.9C21.3 7 17.7 4 12 4z" fill="#fff" transform="translate(-1.5,0)"/><text x="11" y="13.4" font-size="4.8" font-weight="bold" fill="#06C755" text-anchor="middle" font-family="Arial">LINE</text></svg></a></body></html>
